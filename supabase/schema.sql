@@ -58,7 +58,8 @@ values (
     'footerCreditName', 'Vedang Soni',
     'socialLinks', jsonb_build_array(
       jsonb_build_object('label', 'Instagram', 'url', 'https://instagram.com/'),
-      jsonb_build_object('label', 'Facebook', 'url', 'https://facebook.com/')
+      jsonb_build_object('label', 'Facebook', 'url', 'https://facebook.com/'),
+      jsonb_build_object('label', 'YouTube', 'url', 'https://youtube.com/')
     )
   )
 )

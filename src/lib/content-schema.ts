@@ -141,6 +141,10 @@ export const defaultSiteSettings: SiteSettings = {
       label: "Facebook",
       url: "https://facebook.com/",
     },
+    {
+      label: "YouTube",
+      url: "https://youtube.com/",
+    },
   ],
 };
 
