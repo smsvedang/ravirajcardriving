@@ -1,0 +1,112 @@
+backend:
+  name: github
+  repo: smsvedang/ravirajcardriving
+  branch: main
+  site_domain: ravirajcardriving.vercel.app
+
+local_backend: true
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: site
+    label: Site Settings
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: general
+        label: General Settings
+        file: public/content/site.json
+        description: General site configuration
+        fields:
+          - label: Hero Title
+            name: heroTitle
+            widget: string
+            hint: Main headline for the hero section
+          
+          - label: Hero Subtitle
+            name: heroSubtitle
+            widget: string
+            hint: Secondary text under hero title
+          
+          - label: Price
+            name: price
+            widget: number
+            valueType: string
+            hint: Starting price in rupees
+          
+          - label: Max Price
+            name: maxPrice
+            widget: number
+            valueType: string
+            hint: Maximum price range
+          
+          - label: Currency
+            name: currency
+            widget: string
+            default: "₹"
+            hint: Currency symbol
+          
+          - label: Duration
+            name: duration
+            widget: string
+            hint: Course duration
+          
+          - label: Phone Number
+            name: phone
+            widget: string
+            pattern: ["^[0-9]{12}$", "Must be 12 digits (country code + number)"]
+            hint: WhatsApp enabled phone number
+          
+          - label: WhatsApp Message
+            name: whatsappMessage
+            widget: string
+            hint: Default message when WhatsApp button is clicked
+          
+          - label: About
+            name: about
+            widget: text
+            hint: Brief description of the training program
+          
+          - label: Address
+            name: address
+            widget: string
+            hint: Full address
+          
+          - label: Features
+            name: features
+            widget: list
+            hint: List of course features/benefits
+            field:
+              label: Feature
+              name: feature
+              widget: string
+
+  - name: testimonials
+    label: Testimonials
+    folder: public/content
+    create: false
+    delete: false
+    file: testimonials.json
+    description: Student testimonials and reviews
+    fields:
+      - name: items
+        label: Testimonials
+        widget: list
+        fields:
+          - label: Student Name
+            name: name
+            widget: string
+          
+          - label: Testimonial Text
+            name: text
+            widget: text
+          
+          - label: Rating
+            name: rating
+            widget: number
+            min: 1
+            max: 5
+            valueType: number

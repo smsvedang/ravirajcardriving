@@ -13,9 +13,11 @@ A modern, mobile-first lead generation website for Raviraj Car Driving School bu
 ## 🎯 Course Details
 
 - **Duration**: 10 Days
-- **Price**: ₹2500–₹3000
+- **Price**: ₹3000 (Updated due to fuel price increases)
 - **Location**: Choudhary Colony, Manasa, Dist-Neemuch, M.P., 458110
 - **WhatsApp**: +91 9755777002
+- **GitHub**: [smsvedang/ravirajcardriving](https://github.com/smsvedang/ravirajcardriving)
+- **Designed by**: Vedang Soni
 
 ## 🏗️ Project Structure
 
@@ -28,13 +30,15 @@ raviraj-driving-school/
 │   │   └── globals.css        # Global styles
 │   └── components/
 │       ├── HeroSection.tsx    # Hero with CTA
-│       ├── WhyChooseUs.tsx    # Features showcase
-│       ├── VideoSection.tsx   # Embedded video
-│       ├── PricingSection.tsx # Pricing display
-│       ├── TestimonialsSection.tsx
-│       ├── LocationSection.tsx # Map & address
-│       ├── CTASection.tsx     # Call-to-action
-│       └── FloatingWhatsApp.tsx
+       ├── PriceNotice.tsx    # Price update banner
+       ├── WhyChooseUs.tsx    # Features showcase
+       ├── VideoSection.tsx   # Embedded video
+       ├── PricingSection.tsx # Pricing display
+       ├── TestimonialsSection.tsx
+       ├── LocationSection.tsx # Map & address
+       ├── CTASection.tsx     # Call-to-action
+       ├── FloatingWhatsApp.tsx
+       └── Footer.tsx         # Footer with credits
 ├── public/
 │   ├── content/
 │   │   ├── site.json          # Site configuration
@@ -225,7 +229,19 @@ Target:
 - **WhatsApp**: +91 9755777002
 - **Location**: Choudhary Colony, Manasa, Dist-Neemuch, M.P., 458110
 
+## � Design & Development
+
+**Designed by**: [Vedang Soni](https://github.com/smsvedang)  
+**Repository**: [github.com/smsvedang/ravirajcardriving](https://github.com/smsvedang/ravirajcardriving)
+
+### Recent Updates
+- ✅ Price updated to ₹3000 (from ₹2500) due to international fuel price increases
+- ✅ Price notice banner added
+- ✅ Footer with copyright and designer credits
+- ✅ GitHub repository linked
+- ✅ Decap CMS configured with correct repo
+
 ## 📝 License
 
-This project is proprietary and confidential.
-# ravirajcardriving
+© Raviraj Car Driving School. All rights reserved.  
+Website designed and developed by Vedang Soni.

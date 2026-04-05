@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #000000;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  cursor: pointer;
+}
+
+.btn-primary {
+  @apply bg-primary text-black font-bold py-3 px-6 rounded-lg hover:bg-opacity-90 transition-all transform active:scale-95;
+}
+
+.btn-secondary {
+  @apply bg-black text-white font-bold py-3 px-6 rounded-lg hover:bg-opacity-90 transition-all transform active:scale-95;
+}
+
+.text-primary {
+  color: #FFC107;
+}
+
+.sticky-whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 50;
+}
+
+@media (max-width: 768px) {
+  .sticky-whatsapp {
+    bottom: 15px;
+    right: 15px;
+  }
+}
