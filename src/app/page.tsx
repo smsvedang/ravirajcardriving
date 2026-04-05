@@ -36,7 +36,13 @@ export default async function Home() {
         phone={siteSettings.phone}
         whatsappMessage={siteSettings.whatsappMessage}
       />
-      <Footer designerName={siteSettings.footerCreditName} />
+      <Footer
+        designerName={siteSettings.footerCreditName}
+        phone={siteSettings.phone}
+        whatsappMessage={siteSettings.whatsappMessage}
+        address={siteSettings.address}
+        socialLinks={siteSettings.socialLinks}
+      />
     </main>
   );
 }

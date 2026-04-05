@@ -7,6 +7,11 @@ export type Feature = {
   description: string;
 };
 
+export type SocialLink = {
+  label: string;
+  url: string;
+};
+
 export type SiteSettings = {
   id?: number;
   heroTitle: string;
@@ -40,6 +45,7 @@ export type SiteSettings = {
   ctaTitle: string;
   ctaSubtitle: string;
   footerCreditName: string;
+  socialLinks: SocialLink[];
 };
 
 export type Testimonial = {
@@ -126,6 +132,16 @@ export const defaultSiteSettings: SiteSettings = {
   ctaSubtitle:
     "Don't wait. Start your driving course today and join hundreds of satisfied students.",
   footerCreditName: "Vedang Soni",
+  socialLinks: [
+    {
+      label: "Instagram",
+      url: "https://instagram.com/",
+    },
+    {
+      label: "Facebook",
+      url: "https://facebook.com/",
+    },
+  ],
 };
 
 export const defaultTestimonials: Testimonial[] = rawTestimonials.length
@@ -145,6 +161,11 @@ export function normalizeSiteSettings(
   return {
     ...defaultSiteSettings,
     ...input,
+    socialLinks:
+      input?.socialLinks?.map((link) => ({
+        label: link.label?.trim() || "Social",
+        url: link.url?.trim() || "https://",
+      })) ?? defaultSiteSettings.socialLinks,
     features:
       input?.features?.map((feature, index) => ({
         icon: feature.icon?.trim() || defaultSiteSettings.features[index]?.icon || "✓",

@@ -1,14 +1,28 @@
+import type { SocialLink } from "@/lib/content-schema";
+import { createWhatsAppLink, formatPhone, splitAddress } from "@/lib/format";
+
 type FooterProps = {
   designerName?: string;
+  phone: string;
+  whatsappMessage: string;
+  address: string;
+  socialLinks: SocialLink[];
 };
 
-export default function Footer({ designerName = "Vedang Soni" }: FooterProps) {
+export default function Footer({
+  designerName = "Vedang Soni",
+  phone,
+  whatsappMessage,
+  address,
+  socialLinks,
+}: FooterProps) {
   const currentYear = new Date().getFullYear();
+  const addressParts = splitAddress(address);
 
   return (
     <footer className="w-full bg-black text-white py-8 px-4">
       <div className="max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-3 gap-6 mb-6">
+        <div className="grid gap-6 mb-6 md:grid-cols-4">
           <div>
             <h3 className="text-lg font-bold mb-2">Raviraj Driving School</h3>
             <p className="text-gray-400">Professional car driving training in Manasa, Neemuch</p>
@@ -17,12 +31,15 @@ export default function Footer({ designerName = "Vedang Soni" }: FooterProps) {
           <div>
             <h3 className="text-lg font-bold mb-2">Contact</h3>
             <p className="text-gray-400">
-              <a href="tel:919755777002" className="hover:text-primary transition">
-                📞 +91 9755777002
+              <a href={`tel:${phone}`} className="hover:text-primary transition">
+                📞 {formatPhone(phone)}
               </a>
             </p>
             <p className="text-gray-400">
-              <a href="https://wa.me/919755777002" className="hover:text-primary transition">
+              <a
+                href={createWhatsAppLink(phone, whatsappMessage)}
+                className="hover:text-primary transition"
+              >
                 💬 WhatsApp Chat
               </a>
             </p>
@@ -31,9 +48,31 @@ export default function Footer({ designerName = "Vedang Soni" }: FooterProps) {
           <div>
             <h3 className="text-lg font-bold mb-2">Location</h3>
             <p className="text-gray-400 text-sm">
-              Choudhary Colony, Manasa<br />
-              Dist-Neemuch, M.P. 458110
+              {addressParts.map((line) => (
+                <span key={line}>
+                  {line}
+                  <br />
+                </span>
+              ))}
             </p>
+          </div>
+
+          <div>
+            <h3 className="text-lg font-bold mb-2">Socials</h3>
+            <div className="space-y-2 text-gray-400">
+              {socialLinks.map((social) => (
+                <p key={`${social.label}-${social.url}`}>
+                  <a
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-primary transition"
+                  >
+                    {social.label}
+                  </a>
+                </p>
+              ))}
+            </div>
           </div>
         </div>
 

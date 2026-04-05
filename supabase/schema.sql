@@ -55,7 +55,11 @@ values (
     'mapEmbedUrl', 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3642.1850869200507!2d76.40001431492267!3d24.183333970490713!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396f5d2e8e8e8e8d%3A0x8e8e8e8e8e8e8e8e!2sManasa%2C%20Neemuch%2C%20Madhya%20Pradesh%20458110!5e0!3m2!1sen!2sin!4v1234567890',
     'ctaTitle', 'Ready to Learn Driving?',
     'ctaSubtitle', 'Don''t wait. Start your driving course today and join hundreds of satisfied students.',
-    'footerCreditName', 'Vedang Soni'
+    'footerCreditName', 'Vedang Soni',
+    'socialLinks', jsonb_build_array(
+      jsonb_build_object('label', 'Instagram', 'url', 'https://instagram.com/'),
+      jsonb_build_object('label', 'Facebook', 'url', 'https://facebook.com/')
+    )
   )
 )
 on conflict (id) do nothing;

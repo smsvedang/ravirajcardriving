@@ -8,6 +8,7 @@ import {
   normalizeTestimonials,
   type Feature,
   type SiteSettings,
+  type SocialLink,
   type Testimonial,
 } from "@/lib/content-schema";
 import { createSupabaseBrowserClient, isSupabaseConfigured } from "@/lib/supabase";
@@ -157,6 +158,32 @@ export default function AdminPage() {
       features: current.features.map((feature, featureIndex) =>
         featureIndex === index ? { ...feature, [key]: value } : feature,
       ),
+    }));
+  }
+
+  function updateSocialLink(index: number, key: keyof SocialLink, value: string) {
+    setSiteSettings((current) => ({
+      ...current,
+      socialLinks: current.socialLinks.map((link, linkIndex) =>
+        linkIndex === index ? { ...link, [key]: value } : link,
+      ),
+    }));
+  }
+
+  function addSocialLink() {
+    setSiteSettings((current) => ({
+      ...current,
+      socialLinks: [
+        ...current.socialLinks,
+        { label: "YouTube", url: "https://youtube.com/" },
+      ],
+    }));
+  }
+
+  function removeSocialLink(index: number) {
+    setSiteSettings((current) => ({
+      ...current,
+      socialLinks: current.socialLinks.filter((_, linkIndex) => linkIndex !== index),
     }));
   }
 
@@ -586,10 +613,41 @@ export default function AdminPage() {
               <label className={labelClassName}>CTA subtitle</label>
               <input className={inputClassName} value={siteSettings.ctaSubtitle} onChange={(event) => updateSetting("ctaSubtitle", event.target.value)} />
             </div>
+          </div>
+        </section>
+
+        <section className={cardClassName}>
+          <div className="mb-6 flex items-center justify-between">
             <div>
-              <label className={labelClassName}>Footer credit name</label>
-              <input className={inputClassName} value={siteSettings.footerCreditName} onChange={(event) => updateSetting("footerCreditName", event.target.value)} />
+              <h2 className="text-2xl font-black text-black">Social Links</h2>
+              <p className="text-sm text-gray-600">These appear in the website footer.</p>
             </div>
+            <button type="button" onClick={addSocialLink} className="rounded-lg border border-black px-4 py-2 text-sm font-bold text-black transition hover:bg-black hover:text-white">
+              Add social
+            </button>
+          </div>
+
+          <div className="space-y-4">
+            {siteSettings.socialLinks.map((social, index) => (
+              <div key={`${social.label}-${index}`} className="rounded-2xl border border-gray-200 p-4">
+                <div className="mb-4 flex items-center justify-between">
+                  <h3 className="text-lg font-bold text-black">Social {index + 1}</h3>
+                  <button type="button" onClick={() => removeSocialLink(index)} className="text-sm font-semibold text-red-600">
+                    Remove
+                  </button>
+                </div>
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div>
+                    <label className={labelClassName}>Label</label>
+                    <input className={inputClassName} value={social.label} onChange={(event) => updateSocialLink(index, "label", event.target.value)} />
+                  </div>
+                  <div>
+                    <label className={labelClassName}>URL</label>
+                    <input className={inputClassName} value={social.url} onChange={(event) => updateSocialLink(index, "url", event.target.value)} />
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 
