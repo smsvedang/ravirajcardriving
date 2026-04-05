@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   description:
     "Professional car driving training in 10 days. Starting ₹2500. Experienced trainer and practical road training in Manasa, Neemuch.",
   keywords: "driving school, car training, learn driving, driving lessons, Manasa, Neemuch",
+  verification: {
+    google: "vMQeKXKG1Tik-KT3r47NCOf6LVaDQ8K9FpktamJr3T0",
+  },
   openGraph: {
     title: "Learn Car Driving in 10 Days",
     description: "Professional car driving training starting ₹2500",
