@@ -6,11 +6,11 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Learn Car Driving in 10 Days | Raviraj Driving School",
-  description: "Professional car driving training in 10 days. Starting ₹3000. Experienced trainer, practical road training in Manasa, Neemuch.",
+  description: "Professional car driving training in 10 days. Starting ₹2500. Experienced trainer, practical road training in Manasa, Neemuch.",
   keywords: "driving school, car training, learn driving, driving lessons, Manasa, Neemuch",
   openGraph: {
     title: "Learn Car Driving in 10 Days",
-    description: "Professional car driving training starting ₹3000",
+    description: "Professional car driving training Starting ₹2500",
     type: "website",
   },
 };

@@ -3,18 +3,8 @@
 export default function TestimonialsSection() {
   const testimonials = [
     {
-      name: "Rahul Singh",
+      name: "Vedang Soni",
       text: "Amazing training! Learned so much in just 10 days. The trainer is very patient and professional.",
-      rating: 5
-    },
-    {
-      name: "Priya Sharma",
-      text: "Best decision ever. The practical training was excellent and helped me gain confidence on the road.",
-      rating: 5
-    },
-    {
-      name: "Amit Kumar",
-      text: "Great experience. Flexible timings and affordable pricing. Highly recommended!",
       rating: 5
     }
   ];

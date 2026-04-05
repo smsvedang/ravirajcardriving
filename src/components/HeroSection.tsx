@@ -12,7 +12,7 @@ export default function HeroSection() {
             🚗 Affordable • Practical • Professional Training
           </p>
           <div className="text-5xl md:text-6xl font-black">
-            Starting ₹3000
+            Starting ₹2500
           </div>
           <p className="text-base md:text-lg max-w-2xl mx-auto">
             Get trained by experienced instructors with hands-on road practice. Start your driving journey today!

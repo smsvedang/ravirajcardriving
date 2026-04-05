@@ -40,10 +40,7 @@ export default function Footer() {
             © {currentYear} Raviraj Car Driving School. All rights reserved.
           </p>
           <p className="text-xs">
-            Designed by <span className="text-primary font-semibold">Vedang Soni</span> | 
-            <a href="https://github.com/smsvedang/ravirajcardriving" className="text-primary hover:underline ml-1">
-              GitHub
-            </a>
+            Designed by <span className="text-primary font-semibold">Vedang Soni</span>
           </p>
         </div>
       </div>
