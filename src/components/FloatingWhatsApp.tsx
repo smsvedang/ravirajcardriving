@@ -1,9 +1,17 @@
-'use client';
+import { createWhatsAppLink } from "@/lib/format";
 
-export default function FloatingWhatsApp() {
+type FloatingWhatsAppProps = {
+  phone: string;
+  whatsappMessage: string;
+};
+
+export default function FloatingWhatsApp({
+  phone,
+  whatsappMessage,
+}: FloatingWhatsAppProps) {
   return (
     <a
-      href="https://wa.me/919755777002?text=Hi%20I%20want%20to%20learn%20driving"
+      href={createWhatsAppLink(phone, whatsappMessage)}
       target="_blank"
       rel="noopener noreferrer"
       className="sticky-whatsapp"

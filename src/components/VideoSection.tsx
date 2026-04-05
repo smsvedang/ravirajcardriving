@@ -1,15 +1,19 @@
-'use client';
+import type { SiteSettings } from "@/lib/content-schema";
 
-export default function VideoSection() {
+type VideoSectionProps = {
+  settings: SiteSettings;
+};
+
+export default function VideoSection({ settings }: VideoSectionProps) {
   return (
     <section className="w-full py-16 md:py-24 bg-gray-50">
       <div className="max-w-6xl mx-auto px-4 md:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-5xl font-black mb-4">
-            Watch Our Training
+            {settings.videoTitle}
           </h2>
           <p className="text-lg text-gray-700">
-            See what our students are learning
+            {settings.videoSubtitle}
           </p>
         </div>
         
@@ -17,8 +21,8 @@ export default function VideoSection() {
           <div className="w-full max-w-2xl bg-black rounded-xl overflow-hidden">
             <iframe
               className="w-full aspect-video"
-              src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-              title="Driving Training Video"
+              src={settings.videoUrl}
+              title={settings.videoTitle}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             />
@@ -26,7 +30,7 @@ export default function VideoSection() {
         </div>
 
         <div className="mt-8 text-center text-gray-600">
-          <p>Consider embedding an actual driving lesson or review video here</p>
+          <p>{settings.videoCaption}</p>
         </div>
       </div>
     </section>

@@ -1,23 +1,25 @@
-'use client';
+import type { Testimonial } from "@/lib/content-schema";
 
-export default function TestimonialsSection() {
-  const testimonials = [
-    {
-      name: "Vedang Soni",
-      text: "Amazing training! Learned so much in just 10 days. The trainer is very patient and professional.",
-      rating: 5
-    }
-  ];
+type TestimonialsSectionProps = {
+  title: string;
+  subtitle: string;
+  testimonials: Testimonial[];
+};
 
+export default function TestimonialsSection({
+  title,
+  subtitle,
+  testimonials,
+}: TestimonialsSectionProps) {
   return (
     <section className="w-full py-16 md:py-24 bg-gray-50">
       <div className="max-w-6xl mx-auto px-4 md:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-5xl font-black mb-4">
-            What Students Say
+            {title}
           </h2>
           <p className="text-lg text-gray-700">
-            Trusted by hundreds of happy learners
+            {subtitle}
           </p>
         </div>
 

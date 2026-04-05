@@ -1,247 +1,120 @@
-# 🚗 Raviraj Car Driving School Website
+# Raviraj Driving School Website
 
-A modern, mobile-first lead generation website for Raviraj Car Driving School built with Next.js, Tailwind CSS, and Decap CMS.
+Next.js lead-generation site for Raviraj Driving School with a custom Supabase-backed admin panel.
 
-## 📋 Project Overview
+## Stack
 
-- **Type**: Lead Generation Website
-- **Tech Stack**: Next.js, TypeScript, Tailwind CSS, Decap CMS
-- **Hosting**: Vercel
-- **CMS**: Git-based content management (no database required)
-- **Target**: Generate WhatsApp leads for a 10-day car driving course
+- Next.js App Router
+- TypeScript
+- Tailwind CSS
+- Supabase Auth + Database
+- Vercel or Netlify hosting
 
-## 🎯 Course Details
+## What changed
 
-- **Duration**: 10 Days
-- **Price**: ₹3000 (Updated due to fuel price increases)
-- **Location**: Choudhary Colony, Manasa, Dist-Neemuch, M.P., 458110
-- **WhatsApp**: +91 9755777002
-- **GitHub**: [smsvedang/ravirajcardriving](https://github.com/smsvedang/ravirajcardriving)
-- **Designed by**: Vedang Soni
+The project no longer uses Decap CMS, Netlify CMS, or GitHub OAuth for content editing.
 
-## 🏗️ Project Structure
+- Public site content now loads from Supabase when environment variables are present.
+- Local JSON files in `public/content/` are kept as safe fallback defaults.
+- `/admin` is now a custom admin panel that uses Supabase email/password login.
 
-```
-raviraj-driving-school/
-├── src/
-│   ├── app/
-│   │   ├── layout.tsx         # Root layout with metadata
-│   │   ├── page.tsx           # Home page
-│   │   └── globals.css        # Global styles
-│   └── components/
-│       ├── HeroSection.tsx    # Hero with CTA
-       ├── PriceNotice.tsx    # Price update banner
-       ├── WhyChooseUs.tsx    # Features showcase
-       ├── VideoSection.tsx   # Embedded video
-       ├── PricingSection.tsx # Pricing display
-       ├── TestimonialsSection.tsx
-       ├── LocationSection.tsx # Map & address
-       ├── CTASection.tsx     # Call-to-action
-       ├── FloatingWhatsApp.tsx
-       └── Footer.tsx         # Footer with credits
-├── public/
-│   ├── content/
-│   │   ├── site.json          # Site configuration
-│   │   └── testimonials.json  # Testimonials
-│   └── admin/
-│       ├── index.html         # CMS admin panel
-│       └── config.yml         # Decap CMS config
-├── package.json
-├── tsconfig.json
-├── tailwind.config.ts
-├── next.config.js
-└── README.md
-```
+## Environment variables
 
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 18+ and npm
-
-### Installation
+Create `.env.local` for local development and add the same values in Vercel or Netlify:
 
 ```bash
-# Install dependencies
+NEXT_PUBLIC_SUPABASE_URL=your-project-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
+
+You can copy from `.env.example`.
+
+## Supabase setup
+
+### 1. Create a Supabase project
+
+Create a new project in Supabase and open the SQL editor.
+
+### 2. Run the schema
+
+Run the SQL from `supabase/schema.sql`.
+
+This creates:
+- `site_settings` table
+- `testimonials` table
+- seed data
+- row level security policies
+
+### 3. Create an admin user
+
+In Supabase dashboard:
+- Go to `Authentication`
+- Create a user with email and password
+- Use that same email/password at `/admin`
+
+### 4. Add env vars to hosting
+
+For Vercel or Netlify, add:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+
+Then redeploy.
+
+## Admin panel
+
+After deploy, open:
+
+```text
+https://your-domain.com/admin
+```
+
+The admin lets you edit:
+- hero content
+- pricing content
+- features
+- video section
+- location section
+- CTA content
+- testimonials
+- footer credit name
+
+## Development
+
+Install dependencies:
+
+```bash
 npm install
-
-# Run development server
-npm run dev
-
-# Open browser
-# http://localhost:3000
 ```
 
-### Build for Production
+Run locally:
 
 ```bash
-npm run build
-npm run start
+npm run dev
 ```
 
-## 🎨 Design Features
+Open:
+- site: `http://localhost:3000`
+- admin: `http://localhost:3000/admin`
 
-- **Colors**: 
-  - Primary: Yellow (#FFC107)
-  - Secondary: Black (#000000)
-  - Background: White
-- **Mobile-First**: Fully responsive design
-- **Speed**: Optimized for Lighthouse 90+
-- **Accessibility**: Semantic HTML, ARIA labels
+## Content fallback
 
-## 📄 Pages & Sections
+If Supabase env vars are missing or tables are empty, the public site falls back to:
+- `public/content/site.json`
+- `public/content/testimonials.json`
 
-### Home Page (/)
-1. **Hero Section** - Main CTA with WhatsApp & Call buttons
-2. **Why Choose Us** - 6 feature cards
-3. **Video Section** - Training video embed
-4. **Pricing Section** - Single package display
-5. **Testimonials** - Student reviews with ratings
-6. **Location** - Map & contact details
-7. **CTA Section** - Final call-to-action
-8. **Floating WhatsApp Button** - Sticky WhatsApp widget
+That makes the project safe to run locally before the database is connected.
 
-## 🛠️ Content Management
+## Important notes
 
-### Edit Content
+- The anon key is expected to be public in browser apps.
+- Editing is protected by Supabase Auth and RLS policies.
+- Public visitors can only read content, not write it.
 
-Content is stored in JSON files that can be edited via:
+## Deploy checklist
 
-1. **Decap CMS** - Visit `/admin` (requires GitHub OAuth setup)
-   - Edit hero text, price, features
-   - Manage testimonials
-   - Update contact information
-
-2. **Direct File Editing**
-   - `public/content/site.json` - Main configuration
-   - `public/content/testimonials.json` - Student reviews
-
-### Structure
-
-**site.json**
-```json
-{
-  "heroTitle": "Learn Car Driving in 10 Days",
-  "price": "2500",
-  "maxPrice": "3000",
-  "phone": "919755777002",
-  "features": [...],
-  "address": "..."
-}
-```
-
-**testimonials.json**
-```json
-[
-  {
-    "id": 1,
-    "name": "Student Name",
-    "text": "Testimonial text",
-    "rating": 5
-  }
-]
-```
-
-## 🌐 Deployment
-
-### Deploy to Vercel
-
-1. Push code to GitHub
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit"
-   git remote add origin https://github.com/YOUR_USERNAME/raviraj-driving-school
-   git push -u origin main
-   ```
-
-2. Connect to Vercel
-   - Go to [vercel.com](https://vercel.com)
-   - Import your GitHub repository
-   - Deploy automatically
-
-### Enable Decap CMS
-
-1. Update `/public/admin/config.yml`:
-   ```yaml
-   backend:
-     name: github
-     repo: YOUR_USERNAME/raviraj-driving-school
-   ```
-
-2. Set up GitHub OAuth (Netlify/Decap App)
-3. Visit `/admin` to manage content
-
-## 📊 Lead Tracking
-
-All CTA buttons redirect to:
-```
-https://wa.me/919755777002?text=Hi%20I%20want%20to%20learn%20driving
-```
-
-Monitor WhatsApp messages for incoming leads.
-
-## 📱 Features
-
-- ✅ WhatsApp lead generation
-- ✅ Mobile-optimized design
-- ✅ Fast loading (SSG)
-- ✅ SEO optimized
-- ✅ Git-based CMS (no database)
-- ✅ GitHub Auth
-- ✅ One-click Vercel deployment
-- ✅ Sticky WhatsApp button
-- ✅ Click-to-call integration
-
-## 🔍 SEO
-
-- Meta tags configured
-- Open Graph tags for social sharing
-- Structured headings (H1, H2)
-- Mobile-friendly
-- Fast load times
-
-## 🔐 Security
-
-- No sensitive data storage
-- No payment processing
-- GitHub authentication for CMS
-- No external API dependencies
-- Static site generation
-
-## 📈 Performance Metrics
-
-Target: 
-- Load time < 2 seconds
-- Lighthouse score > 90
-- Mobile-first optimization
-
-## 🚀 Next Steps
-
-1. **Link with GitHub**: Push to your GitHub repository
-2. **Deploy to Vercel**: Import the GitHub repo
-3. **Configure Decap CMS**: Set up GitHub OAuth
-4. **Customize Content**: Update `public/content/site.json`
-5. **Start Collecting Leads**: Share link on social media
-
-## 📞 Contact
-
-- **Phone**: +91 9755777002
-- **WhatsApp**: +91 9755777002
-- **Location**: Choudhary Colony, Manasa, Dist-Neemuch, M.P., 458110
-
-## � Design & Development
-
-**Designed by**: [Vedang Soni](https://github.com/smsvedang)  
-**Repository**: [github.com/smsvedang/ravirajcardriving](https://github.com/smsvedang/ravirajcardriving)
-
-### Recent Updates
-- ✅ Price updated to ₹3000 (from ₹2500) due to international fuel price increases
-- ✅ Price notice banner added
-- ✅ Footer with copyright and designer credits
-- ✅ GitHub repository linked
-- ✅ Decap CMS configured with correct repo
-
-## 📝 License
-
-© Raviraj Car Driving School. All rights reserved.  
-Website designed and developed by Vedang Soni.
+1. Create Supabase project
+2. Run `supabase/schema.sql`
+3. Create one Supabase Auth admin user
+4. Add env vars in hosting
+5. Deploy or redeploy
+6. Open `/admin` and sign in

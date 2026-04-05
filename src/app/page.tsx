@@ -8,20 +8,35 @@ import LocationSection from "@/components/LocationSection";
 import CTASection from "@/components/CTASection";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import Footer from "@/components/Footer";
+import { getSiteSettings, getTestimonials } from "@/lib/content";
 
-export default function Home() {
+export const revalidate = 0;
+
+export default async function Home() {
+  const [siteSettings, testimonials] = await Promise.all([
+    getSiteSettings(),
+    getTestimonials(),
+  ]);
+
   return (
     <main className="bg-white">
-      <PriceNotice />
-      <HeroSection />
-      <WhyChooseUs />
-      <VideoSection />
-      <PricingSection />
-      <TestimonialsSection />
-      <LocationSection />
-      <CTASection />
-      <FloatingWhatsApp />
-      <Footer />
+      <PriceNotice settings={siteSettings} />
+      <HeroSection settings={siteSettings} />
+      <WhyChooseUs settings={siteSettings} />
+      <VideoSection settings={siteSettings} />
+      <PricingSection settings={siteSettings} />
+      <TestimonialsSection
+        title="What Students Say"
+        subtitle="Trusted by hundreds of happy learners"
+        testimonials={testimonials}
+      />
+      <LocationSection settings={siteSettings} />
+      <CTASection settings={siteSettings} />
+      <FloatingWhatsApp
+        phone={siteSettings.phone}
+        whatsappMessage={siteSettings.whatsappMessage}
+      />
+      <Footer designerName={siteSettings.footerCreditName} />
     </main>
   );
 }

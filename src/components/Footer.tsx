@@ -1,6 +1,8 @@
-'use client';
+type FooterProps = {
+  designerName?: string;
+};
 
-export default function Footer() {
+export default function Footer({ designerName = "Vedang Soni" }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -40,7 +42,7 @@ export default function Footer() {
             © {currentYear} Raviraj Car Driving School. All rights reserved.
           </p>
           <p className="text-xs">
-            Designed by <span className="text-primary font-semibold">Vedang Soni</span>
+            Designed by <span className="text-primary font-semibold">{designerName}</span>
           </p>
         </div>
       </div>
